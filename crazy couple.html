@@ -9,11 +9,30 @@
 <body>
   <script src="http://koda.nu/simple.js">
 
-
+var platforms = [
+  {x: 300, 
+    y:550,
+    b:250,
+    h:25,
+    c:"red"},
+    {x: 700,
+    y:400,
+    b: 300,
+    h:25,
+    c:"gray",
+    },
+    { x:1200,
+      y:550,
+      b:250,
+      h:25,
+      c: "purple"
+    }
+]
    var ground = 750;
-  var jumpPower = 14;
+  var jumpPower = 20;
   var gravity = 0.8;
-  let abc = 5
+  let eyes1 = 5
+  let eyes2 = 5
   var textColor
   // variablar 
   var player1={
@@ -51,7 +70,8 @@
 // var directionRight = true
  var bullets1 = []   
 var bullets2 = []
-    var cooldown = 20
+    var cooldown1 = 5
+    var cooldown2 = 5
 
 
 
@@ -69,28 +89,47 @@ picture (0, 0, "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsVhyAqV2q
 
 // Jag loppa dom vitta stäcken på gatan 
 for(i = 0; i < 300; i++) {
-    rectangle (3 + (i * 70),790, 50, 23, "white")
+        rectangle (3 + (i * 70),780, 50, 30, "white")
+
 
   }
+
+// platformar i luften
+for(i = 0; i < platforms.length; i++) {
+  rectangle(platforms[i].x,platforms[i].y, platforms[i].b,platforms[i].h, platforms[i].c)
+  }
+
+
+
+
+
 // Crazy man
 
 if(!player1.directionRight) {
-    abc = -5
+    eyes1 = -5
 } else {
-  abc = 5
+  eyes1 = 5
 }
 circle(player1.x, player1.y, player1.size, player1.color)
-circle(player1.x - 15 + abc, player1.y - 12, player1.size- 31, "white")
-circle(player1.x + 15 + abc, player1.y - 12, player1.size - 31, "white")
-circle(player1.x - 15 + abc, player1.y - 12, player1.size- 38, "black")
-circle(player1.x + 15 + abc, player1.y - 12, player1.size - 38, "black")
+circle(player1.x - 15 + eyes1, player1.y - 12, player1.size- 31, "white")
+circle(player1.x + 15 + eyes1, player1.y - 12, player1.size - 31, "white")
+circle(player1.x - 15 + eyes1, player1.y - 12, player1.size- 38, "black")
+circle(player1.x + 15 + eyes1, player1.y - 12, player1.size - 38, "black")
+
 
 // crazy women 
+
+
+if(!player2.directionRight) {
+    eyes2 = -5
+} else {
+  eyes2 = 5
+}
 circle(player2.x , player2.y, player2.size, "peachpuff" ) 
-circle(player2.x - 15, player2.y - 12, player2.size- 31, "white")
-circle(player2.x + 15, player2.y - 12, player2.size - 31, "white")
-circle(player2.x - 15, player2.y - 12, player2.size- 38, "black")
-circle(player2.x + 15, player2.y - 12, player2.size - 38, "black")
+circle(player2.x - 15 + eyes2, player2.y - 12, player2.size- 31, "white")
+circle(player2.x + 15 + eyes2, player2.y - 12, player2.size - 31, "white")
+circle(player2.x - 15 + eyes2, player2.y - 12, player2.size- 38, "black")
+circle(player2.x + 15 + eyes2, player2.y - 12, player2.size - 38, "black")
 
 
 
@@ -181,11 +220,11 @@ player2.vy = 0;
 
 
 // Spelare 1 skjuter 
- if(keyboard.c && cooldown == 0){
+ if(keyboard.c && cooldown1 == 0){
    console.log("hbbh")
    var direction = player1.directionRight ? 1 : -1
    bullets1.push( {x: player1.x, y:player1.y, s:10, c: "red", direction: direction, speed: 7})
-    cooldown = 20;
+    cooldown1 = 5;
  }
 
  // Spelare 1 träffar spelare 2
@@ -195,21 +234,20 @@ player2.vy = 0;
         bullets1[i].x = bullets1[i].x + bullets1[i].speed * bullets1[i].direction;
             if(distance(bullets1[i].x, bullets1[i].y, player2.x, player2.y) < player2.size + bullets1[i].s) {
           bullets1.splice(i, 1)
-          // i--
-          // continue
+         player2.liv --
         }
     }
    
-    if(cooldown > 0) {
-      cooldown--
+    if(cooldown1 > 0) {
+      cooldown1--
     }
 
 // Spelare 2 skjuter FUNKAR
-  if(keyboard.n && cooldown == 0){
-    console.log(cooldown)
+  if(keyboard.n && cooldown2 == 0){
+    console.log(cooldown2)
     var direction = player2.directionRight ? 1 : -1
     bullets2.push( {x: player2.x, y:player2.y, s:10, c: "red", direction: direction, speed: 7})
-    cooldown = 20;
+    cooldown2 = 5;
  }
 
 // Spelare 2 träffar spelare 1 FUNKAR
@@ -222,14 +260,18 @@ player2.vy = 0;
         player1.liv --
         }
       }
-
+      
+    if(cooldown2 > 0) {
+      cooldown2--
+    }
+     // Spelare 1 liv 
       if(player1.liv == 0) {
-        text (280, 250, 50, "Player 2 wins", "red")
+        text (280, 250, 50, "Spelare 2 vann", "red")
         textColor = "red"
         stopUpdate();
       }
 
-      text(300, 50, 24, "Antal liv:" + player1.liv, textColor);
+      text(300, 130, 50, "Antal liv:" + player1.liv, textColor);
       if (player1.liv == 3){
         textColor = "green"
       }else if(player1.liv == 2){
@@ -239,8 +281,25 @@ player2.vy = 0;
       } else {
         textColor = "red"
       }
+    
+      //spelare 2 liv
+    if(player2.liv == 0) {
+        text (280, 250, 50, "Spelare 1 vann", "red")
+        textColor= "red"
+        stopUpdate ();
+      }
 
-  
+      text(900, 130, 50, "Antal liv:" +player2.liv, textColor);
+      if (player2.liv == 3){
+        textColor = "green"
+      }else if (player2.liv == 2){
+        textColor = "yellow"
+      }else if (player2.liv == 1){
+        textColor = "orange"
+      }else {
+        textColor = "red"
+      }
+      
 
 
 
