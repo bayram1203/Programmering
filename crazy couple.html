@@ -14,18 +14,18 @@ var platforms = [
     y:550,
     b:250,
     h:25,
-    c:"red"},
+    c:"white"},
     {x: 700,
     y:400,
     b: 300,
     h:25,
-    c:"gray",
+    c:"white",
     },
     { x:1200,
       y:550,
       b:250,
       h:25,
-      c: "purple"
+      c: "white"
     }
 ]
 
@@ -64,10 +64,6 @@ var platforms = [
     }
 
 
-    //1. Varje spelare behöver spåra sina liv som egenskaper i objektet 
-    //2. Måla text på skärmen som visar varje spelares nuvarande liv 
-    //3. IF-sats som kollar om en spelare blir träffad 
-        // Om spelare blir träffad, substrahera 1 från liv 
 
     
 
@@ -175,7 +171,7 @@ if(keyboard.right) {
 //spelare 2 rör sig vänster
 if (keyboard.left) {
   player2.x = player2.x - player2.speedX
-     
+   player2.directionRight= false; 
 }
 // spelare 2 hoppar/gravitation
   if(keyboard.up && player2.onGround)  {
@@ -200,7 +196,7 @@ player2.onGround = true
 // så spelare 1 kan inte röra sig unaför mappen
   if(player1.x + player1.size> totalWidth){
     player1.x = totalWidth - player1.size
-    // console.log("bbbb")
+  
   }
     if(player1.x - player1.size < 0){
     player1.x = player1.size
@@ -208,27 +204,13 @@ player2.onGround = true
 // spelare 2 kan inte röra sig utanför mappen
     if(player2.x + player2.size> totalWidth){
     player2.x = totalWidth - player2.size
-    // console.log("bbbb")
+
   }
     if(player2.x - player2.size < 0){
     player2.x = player2.size
   }
 
- // spelare 1 skjuta
 
-//  for(var i = 0; i < bullets.length; i++) {
-//   circle(bullets[i].x, bullets[i].y, bullets[i].s, bullets[i].c)
-//   bullets[i].x += bullets[i].speed * bullets[i].direction
-//   if(distance(bullets[i].x, bullets[i].y, player1.x, player1.y) < player1.size + bullets[i].s,) {
-
-//     bullets.splice(i, 1)
-//     i--
-//   }
-//   if(distance(bullets[i].x, bullets[i].y, player2.x,player2.y) < player2.size + bullets[i].s) {
-//     bullets.splice(i, 1)
-//     i--
-//   }
-// }
 
 
 // Spelare 1 skjuter 
@@ -278,11 +260,11 @@ player2.onGround = true
     }
      // Spelare 1 liv 
       if(player1.liv == 0) {
-        text (280, 250, 50, "Spelare 2 vann", "red")
+        text (280, 250, 50, "Spelare 2 vann", "gold")
         textColor = "red"
         stopUpdate();
       }
-
+// jag la in en text i spelen som vissar hur mycket liv spelarna hr och så dom byter färg beroende på spelarerns liv, jag tog hjälp av zombie spelen vi gjorde förut
       text(300, 130, 50, "Antal liv:" + player1.liv, textColor);
       if (player1.liv == 3){
         textColor = "green"
@@ -296,11 +278,11 @@ player2.onGround = true
     
       //spelare 2 liv
     if(player2.liv == 0) {
-        text (280, 250, 50, "Spelare 1 vann", "red")
+        text (280, 250, 50, "Spelare 1 vann", "gold")
         textColor= "red"
         stopUpdate ();
       }
-
+// jag la in en text i spelen som vissar hur mycket liv spelarna hr och så dom byter färg beroende på spelarerns liv, jag tog hjälp av zombie spelen vi gjorde förut
       text(900, 130, 50, "Antal liv:" +player2.liv, textColor);
       if (player2.liv == 3){
         textColor = "green"
@@ -313,7 +295,7 @@ player2.onGround = true
       }
       
 
-
+// Här så koda jag in så spelarna kunde stå på platformarna, det var ganska kompliserad att lösa det för att jag har aldirg gjort det förut så jag tog hjälp av Henrik och ai.
       for( var i = 0; i < platforms.length; i++){
         if(player1.x + player1.size > platforms[i].x &&
           player1.x - player1.size < platforms[i].x + 
@@ -341,182 +323,25 @@ player2.onGround = true
         }
 
 
-//
 
+      }
 
 
+//Steg 1: dokumentera en bugg 
+// 1.Jag har en bugg som jag inte vet än hur jag ska lösa det. När jag e på kaneten av en platform och går ner sen upp direkt så teloporteras jag direkt upp till platformen. Jag tror att problemet är i min platforms if-satser,men jag har inte kunnat hitte problemet än. 
+// 2. En annan bugg jag hadde var att spelare två kunde inte skjuta mot vänster och ögonen gick inte mot vänster heller när jag vände på mig. så jag kolla igenom if-sats när jag röra mig år vänster med spelare 2. Och problemet var lite stav fel på directionRight. 
+// 3. Jag hadde också problem med minna bullets när jag skjöt så kom det ut jätte många skått samtiddigt, så jag sakapadde en ny variabel Cooldown. Det gölr så att jag måste vänta en viss tid innan jag kan skjuta igen. Efter jag skapa den så la jag in den i min for-loop för bullets. 
 
-// om bullets1 träffar player2 så ska spelare2 liv gå -1 
+//Steg 2: namngivningspass
+//1.På vissa av mina vafriabler har jag 1 och 2 tillexempel som cooldown1 och cooldown2 det är för att jag har två spelare och de måste ha varsin. 
+//2. Jag skappade objekt som sammlade ihop all egenskaper med mina spelare så min kod inte blir hårdkodat
 
+//Steg 3: börja på självvärderingen
+//Jag är ganska nöjd med spelet jag har gjort den blev nästan exakt som jag tänkte mig, fas jag han inte med allt jag ville. Tillexempel jag skulle fixa powerups så man kunnde få krafter i en vist tid.
+//Det svåraste jag har gjort är att kuna stå på platforms för att jag har inte gjort nåt liknande innan.
 
-
-
-  
-
-
-
-
-    }
-
-
-
- // OM directionRight är sann, 
- //   så ska bullets[i].x öka
- // Annars 
- //   så ska bullets[i].x minska 0
-
-
-
-
-
-// spelare 2 skjuta
-
-if(keyboard.m){
-  console.log("daa")
-}
-
-
-
-
-
-
-
-
-
-
-// bredd 50
-//mellan 20
-
-
-
-
-
-
-
-// nästa vecka ska jag göra min skjut variablen till en function så det blir lättare i framtiden 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+//Steg 4: städa återstående punkter
+// Powerups
 
 
 
