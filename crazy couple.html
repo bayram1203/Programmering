@@ -28,6 +28,7 @@ var platforms = [
       c: "purple"
     }
 ]
+
    var ground = 750;
   var jumpPower = 20;
   var gravity = 0.8;
@@ -44,7 +45,8 @@ var platforms = [
     speedY: 3,
     vy: 0,
     directionRight: true,
-    liv: 3
+    liv: 3,
+    onGround: false
   }
 
     var player2={
@@ -70,8 +72,8 @@ var platforms = [
 // var directionRight = true
  var bullets1 = []   
 var bullets2 = []
-    var cooldown1 = 5
-    var cooldown2 = 5
+    var cooldown1 = 12
+    var cooldown2 = 12
 
 
 
@@ -146,16 +148,20 @@ if (keyboard.a) {
    player1.directionRight = false
 }
 //spelare 1 hoppar/gravitation
-  if(keyboard.space && player1.y == ground)  {
+  if(keyboard.space && player1.onGround)  {
     player1.vy = -jumpPower;
+    player1.onGround = false;
   } 
+
+  player1.onGround = false;
 //graitation/hopp
   player1.vy = player1.vy + gravity
   player1.y = player1.y + player1.vy
 //gravitation/hopp
-  if(player1.y > ground) {
+  if(player1.y >= ground) {
     player1.y = ground;
     player1.vy = 0;
+    player1.onGround =true;
   }
 
 
@@ -170,9 +176,12 @@ if (keyboard.left) {
      player2.directionRight = false
 }
 // spelare 2 hoppar/gravitation
-  if(keyboard.up && player2.y == ground)  {
+  if(keyboard.up && player1.onGround)  {
     player2.vy = -jumpPower;
+    player1.onGround = false;
   } 
+
+  player1.onGround = false;
 //spelare 2 hoppar/gravitation
   player2.vy = player2.vy + gravity
   player2.y = player2.y + player2.vy
@@ -223,8 +232,8 @@ player2.vy = 0;
  if(keyboard.c && cooldown1 == 0){
    console.log("hbbh")
    var direction = player1.directionRight ? 1 : -1
-   bullets1.push( {x: player1.x, y:player1.y, s:10, c: "red", direction: direction, speed: 7})
-    cooldown1 = 5;
+   bullets1.push( {x: player1.x, y:player1.y, s:10, c: "red", direction: direction, speed: 15})
+    cooldown1 = 12;
  }
 
  // Spelare 1 träffar spelare 2
@@ -246,8 +255,8 @@ player2.vy = 0;
   if(keyboard.n && cooldown2 == 0){
     console.log(cooldown2)
     var direction = player2.directionRight ? 1 : -1
-    bullets2.push( {x: player2.x, y:player2.y, s:10, c: "red", direction: direction, speed: 7})
-    cooldown2 = 5;
+    bullets2.push( {x: player2.x, y:player2.y, s:10, c: "red", direction: direction, speed: 15})
+    cooldown2 = 12;
  }
 
 // Spelare 2 träffar spelare 1 FUNKAR
@@ -300,6 +309,22 @@ player2.vy = 0;
         textColor = "red"
       }
       
+
+
+      for( var i = 0; i < platforms.length; i++){
+        if(player1.x + player1.size > platforms[i].x &&
+          player1.x - player1.size < platforms[i].x + 
+          platforms[i].b &&
+          player1.y + player1.size >= platforms[i].y &&
+          player1.y - player1.size < platforms[i].y &&
+          player1.vy > 0 ) {
+            player1.y = platforms[i].y - player1.size;
+            player1.vy = 0;
+            player1.onGround = true;
+          }
+
+        
+      }
 
 
 
