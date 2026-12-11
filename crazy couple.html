@@ -58,7 +58,9 @@ var platforms = [
     speedY: 3,
     vy: 0,
       directionRight: true,
-      liv: 3
+      liv: 3,
+      onGround:false
+      
     }
 
 
@@ -148,12 +150,12 @@ if (keyboard.a) {
    player1.directionRight = false
 }
 //spelare 1 hoppar/gravitation
-  if(keyboard.space && player1.onGround)  {
+  if(keyboard.space && player1.onGround) {
     player1.vy = -jumpPower;
     player1.onGround = false;
   } 
 
-  player1.onGround = false;
+
 //graitation/hopp
   player1.vy = player1.vy + gravity
   player1.y = player1.y + player1.vy
@@ -173,15 +175,15 @@ if(keyboard.right) {
 //spelare 2 rör sig vänster
 if (keyboard.left) {
   player2.x = player2.x - player2.speedX
-     player2.directionRight = false
+     
 }
 // spelare 2 hoppar/gravitation
-  if(keyboard.up && player1.onGround)  {
+  if(keyboard.up && player2.onGround)  {
     player2.vy = -jumpPower;
-    player1.onGround = false;
+    player2.onGround = false;
   } 
 
-  player1.onGround = false;
+
 //spelare 2 hoppar/gravitation
   player2.vy = player2.vy + gravity
   player2.y = player2.y + player2.vy
@@ -190,9 +192,10 @@ if (keyboard.left) {
   // spelare 2 hoppar/gravitation
   // ett proplem jag möte var att spelare 1 och 2 kunde inte hoppa ordentilgt. När jagh hoppa så fastnade dom i luften och sen flöt ner långsam.
   //Jag löste problemet med hjälp av Ai som finns inne i visual sdudio code, och problemet var att jag hade glömt {}
-  if(player2.y > ground) {
+  if(player2.y >= ground) {
   player2.y = ground;
 player2.vy = 0;
+player2.onGround = true
   }
 // så spelare 1 kan inte röra sig unaför mappen
   if(player1.x + player1.size> totalWidth){
@@ -322,9 +325,21 @@ player2.vy = 0;
             player1.vy = 0;
             player1.onGround = true;
           }
-
-        
       }
+
+        for(var i = 0; i < platforms.length; i++){
+          if(player2.x + player2.size > platforms[i].x &&
+            player2.x - player2.size < platforms[i].x +
+            platforms[i].b &&
+            player2.y + player2.size >= platforms[i].y &&
+            player2.y - player2.size < platforms[i].y &&
+            player2.vy > 0 ) {
+              player2.y = platforms[i].y - player2.size;
+              player2.vy = 0;
+              player2.onGround = true;
+            }
+        }
+
 
 
 
